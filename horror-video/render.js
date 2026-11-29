@@ -1,4 +1,4 @@
-// Uso: node render.js scena.html uscita.mp4 [voce.wav]
+// Uso: [SFX=effetti.wav] node render.js scena.html uscita.mp4 [voce.wav]
 const { chromium } = require('playwright');
 const { execFileSync, spawn } = require('child_process');
 const path = require('path');
@@ -35,12 +35,11 @@ const voice = process.argv[4];
     '-f', 'lavfi', '-i', `sine=f=48:d=${duration},volume=0.25`,
     '-f', 'lavfi', '-i', `anoisesrc=c=brown:a=0.12:d=${duration},lowpass=f=400`];
   let mix = '[1][2]amix=inputs=2:normalize=0,afade=t=out:st=' + (duration - 0.8) + ':d=0.8[bg]';
-  if (voice) {
-    args.push('-i', voice);
-    mix += ';[bg][3]amix=inputs=2:normalize=0[a]';
-  } else {
-    mix = mix.replace('[bg]', '[a]');
-  }
+  // effetti sonori (generati con: python3 sfx.py file.wav) -> SFX=file.wav node render.js ...
+  const extra = [process.env.SFX, voice].filter(Boolean);
+  extra.forEach(f => args.push('-i', f));
+  const ins = ['[bg]'].concat(extra.map((_, i) => '[' + (3 + i) + ']'));
+  mix += ';' + ins.join('') + 'amix=inputs=' + ins.length + ':normalize=0:duration=first,alimiter=limit=0.95[a]';
   args.push('-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-shortest', out);
   execFileSync('ffmpeg', args);
   console.log('OK ->', out);
