@@ -1,0 +1,45 @@
+// Uso: node render.js [voce.wav]  -> output.mp4
+const { chromium } = require('playwright');
+const { execFileSync, spawn } = require('child_process');
+const path = require('path');
+
+const FPS = 30;
+const voice = process.argv[2];
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
+  await page.goto('file://' + path.join(__dirname, 'scene.html'));
+  await page.evaluate(() => document.fonts.ready);
+  const duration = await page.evaluate(() => window.DURATION);
+  const frames = Math.round(duration * FPS);
+
+  const silent = path.join(__dirname, 'video_muto.mp4');
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS),
+    '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', silent]);
+
+  for (let i = 0; i < frames; i++) {
+    await page.evaluate(t => window.render(t), i / FPS);
+    const buf = await page.locator('#c').screenshot({ type: 'jpeg', quality: 92 });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+  }
+  ff.stdin.end();
+  await new Promise(r => ff.on('close', r));
+  await browser.close();
+
+  // audio: ronzio cupo + respiro di rumore, più la voce se presente
+  const out = path.join(__dirname, 'output.mp4');
+  const args = ['-y', '-loglevel', 'error', '-i', silent,
+    '-f', 'lavfi', '-i', `sine=f=48:d=${duration},volume=0.25`,
+    '-f', 'lavfi', '-i', `anoisesrc=c=brown:a=0.12:d=${duration},lowpass=f=400`];
+  let mix = '[1][2]amix=inputs=2:normalize=0,afade=t=out:st=' + (duration - 0.8) + ':d=0.8[bg]';
+  if (voice) {
+    args.push('-i', voice);
+    mix += ';[bg][3]amix=inputs=2:normalize=0[a]';
+  } else {
+    mix = mix.replace('[bg]', '[a]');
+  }
+  args.push('-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-shortest', out);
+  execFileSync('ffmpeg', args);
+  console.log('OK ->', out);
+})();
