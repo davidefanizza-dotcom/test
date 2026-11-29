@@ -1,48 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
   <defs>
     <radialGradient id="bg" cx="50%" cy="45%" r="70%">
-      <stop offset="0" stop-color="#141a3d"/>
-      <stop offset="0.55" stop-color="#090b18"/>
-      <stop offset="1" stop-color="#030306"/>
-    </radialGradient>
-    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ff2020" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ff2020" stop-opacity="0"/>
+      <stop offset="0" stop-color="#1a1d2e"/>
+      <stop offset="0.6" stop-color="#0c0d15"/>
+      <stop offset="1" stop-color="#050508"/>
     </radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="9" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="softglow" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="14" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="0 0 0 0 1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0.55 0" result="r"/>
-      <feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
 
   <rect width="1080" height="1080" fill="url(#bg)"/>
 
-  <!-- occhi nel buio -->
-  <ellipse cx="540" cy="300" rx="190" ry="110" fill="url(#halo)"/>
-  <g filter="url(#glow)">
-    <ellipse cx="478" cy="300" rx="44" ry="20" fill="#ff3b3b"/>
-    <ellipse cx="602" cy="300" rx="44" ry="20" fill="#ff3b3b"/>
+  <!-- bivio: un percorso che si divide in due scelte -->
+  <g fill="none" stroke-linecap="round" stroke-width="14">
+    <path d="M540 470 L540 360" stroke="#ffffff"/>
+    <path d="M540 360 C540 300 455 300 455 240" stroke="#ffffff"/>
+    <path d="M540 360 C540 300 625 300 625 240" stroke="#ffffff" stroke-opacity="0.35"/>
   </g>
-  <ellipse cx="478" cy="300" rx="17" ry="8" fill="#fff2f2"/>
-  <ellipse cx="602" cy="300" rx="17" ry="8" fill="#fff2f2"/>
+  <g font-family="Inter" font-weight="800" font-size="50" text-anchor="middle">
+    <circle cx="455" cy="205" r="50" fill="#e0243a" filter="url(#glow)"/>
+    <text x="455" y="223" fill="#ffffff">A</text>
+    <circle cx="625" cy="205" r="47" fill="#0c0d15" stroke="#e0243a" stroke-width="6"/>
+    <text x="625" y="223" fill="#ffffff">B</text>
+  </g>
 
   <!-- scritta -->
-  <text x="540" y="505" text-anchor="middle" font-family="Inter" font-weight="600"
+  <text x="553" y="590" text-anchor="middle" font-family="Inter" font-weight="600"
         font-size="64" letter-spacing="26" fill="#ffffff" fill-opacity="0.72">LO QUE</text>
-  <text x="540" y="680" text-anchor="middle" font-family="Inter" font-weight="900"
-        font-size="196" letter-spacing="4" fill="#ffffff" filter="url(#softglow)">ELIGES</text>
-  <rect x="300" y="722" width="480" height="6" rx="3" fill="#d4202f"/>
-
-  <!-- scelte A / B -->
-  <g font-family="Inter" font-weight="800" font-size="52" text-anchor="middle" fill="#ffffff">
-    <circle cx="455" cy="830" r="50" fill="#d4202f"/>
-    <text x="455" y="849">A</text>
-    <circle cx="625" cy="830" r="50" fill="none" stroke="#d4202f" stroke-width="6"/>
-    <text x="625" y="849">B</text>
-  </g>
+  <text x="540" y="765" text-anchor="middle" font-family="Inter" font-weight="900"
+        font-size="196" letter-spacing="4" fill="#ffffff">ELIGES</text>
+  <rect x="300" y="812" width="480" height="6" rx="3" fill="#e0243a"/>
 </svg>
