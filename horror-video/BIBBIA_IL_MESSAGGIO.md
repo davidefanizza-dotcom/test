@@ -3,15 +3,17 @@
 Serve a tenere la storia coerente tra una parte e l'altra.
 Prima di scrivere una nuova parte, controlla che non contraddica nulla di quello che c'è qui.
 
-## Fatti fissi (Parte 1)
+## Fatti fissi (Parte 1, versione lunga)
 
 - Il protagonista è "tu", in seconda persona. Vive **da solo** e dorme in camera sua.
 - Ore **3:12**: arriva "Sei sveglio?". Mittente: **il tuo stesso numero** (in rubrica compare come "Io").
-- Ore **3:13**: "Non guardare l'armadio."
-- Ieri sera l'armadio era **chiuso**. Adesso l'anta è socchiusa e si apre da sola.
-- Ore **3:14**: "Troppo tardi." Hai guardato l'armadio.
-- Nel buio dell'armadio si aprono **due occhi rossi**.
-- Il telefono scrive da solo "Ora tocca a te." È **il tuo turno** di un gioco che ha iniziato lui.
+- Pensi a uno scherzo e **blocchi il numero**: è la tua prima mossa.
+- Dieci secondi dopo, alle **3:13**: "Non puoi bloccarmi." e subito "Non guardare l'armadio."
+- **Guardi l'armadio**: seconda mossa. L'anta è socchiusa.
+- Ieri sera alle **23:40** l'avevi chiusa tu, come fai sempre.
+- Ore **3:14**: "Troppo tardi."
+- Nel buio dell'armadio si aprono **due occhi rossi**. Il respiro che viene da lì ha **il tuo stesso ritmo**.
+- Il telefono scrive da solo "Ora tocca a te.": lui ha finito il suo turno, adesso tocca a te.
 - Scelta: **A) Rispondi al messaggio** oppure **B) Accendi la luce**.
 
 ## Regole dell'entità ("l'Altro")
@@ -19,10 +21,10 @@ Prima di scrivere una nuova parte, controlla che non contraddica nulla di quello
 Valgono in tutte le parti e non vanno mai contraddette.
 
 1. **È una copia di te.** Per questo scrive dal tuo numero e conosce le tue abitudini.
-2. **Gioca a turni.** Fa una mossa (un messaggio) e aspetta la tua. Non agisce mai due volte di fila.
+2. **Gioca a turni.** Ogni tua azione è una mossa (bloccare, guardare, rispondere, accendere la luce). Dopo ogni tua mossa ne fa una lui, che può essere uno o più messaggi nello stesso minuto. Poi aspetta.
 3. **Vive solo nel buio.** Alla luce non si vede, ma non sparisce: resta dove c'è ombra (dentro l'armadio, sotto il letto, dietro la porta).
 4. **Ti vuole al suo posto.** Ogni turno lo avvicina di un passo. Lo scopo finale è scambiarsi con te.
-5. **Non mente mai**, ma dice solo mezze verità. "Non guardare l'armadio" era vero: guardarlo ha fatto partire il gioco.
+5. **Non mente mai**, ma dice solo mezze verità. "Non guardare l'armadio" era un consiglio vero: guardandolo gli hai dato la mossa per farsi vedere.
 
 ## Come prosegue (Parte 2)
 
