@@ -6,7 +6,8 @@
 <script src="lib.js"></script>
 <script>
 // ===== "Il messaggio" — 30 secondi =====
-const DURATION = 30.5;
+const DURATION = 35.5;
+const CHOICE_START = 30.0;
 
 // Testo e tempi (provvisori: si riallineano sulla voce)
 const SUBS = [
@@ -17,7 +18,7 @@ const SUBS = [
   { t: 14.5, end: 19.0, text: 'L’anta è *socchiusa. Ieri sera… l’avevi *chiusa.' },
   { t: 19.0, end: 22.5, text: 'Un terzo messaggio: *«Troppo *tardi.»' },
   { t: 22.5, end: 26.0, text: 'Due *occhi *rossi si aprono nel *buio.' },
-  { t: 26.0, end: 30.0, text: 'E il telefono scrive *da *solo…' },
+  { t: 26.0, end: 29.4, text: 'E il telefono scrive *da *solo: *«Ora *tocca *a *te.»' },
 ];
 
 // Regia: [inizio, fine, scena]
@@ -28,7 +29,8 @@ const SHOTS = [
   [14.5, 19.0, 'wardrobe'],
   [19.0, 22.5, 'phone'],
   [22.5, 26.0, 'wardrobe'],
-  [26.0, 30.5, 'phone'],
+  [26.0, 30.0, 'phone'],
+  [30.0, 35.5, 'choice'],
 ];
 
 // ---------- telefono ----------
@@ -59,7 +61,7 @@ function phoneScene(t, local) {
   ctx.fillStyle = '#000'; roundRect(W / 2 - 60, sy + 12, 120, 30, 15); ctx.fill();
   // ora di stato
   ctx.fillStyle = '#c8cbe0'; ctx.font = '600 20px Inter'; ctx.textAlign = 'left';
-  ctx.fillText('3:12', sx + 30, sy + 36);
+  ctx.fillText(t < MSGS[1].t ? '3:12' : t < MSGS[2].t ? '3:13' : '3:14', sx + 30, sy + 36);
 
   // intestazione chat
   const hy = sy + 70;
@@ -79,23 +81,23 @@ function phoneScene(t, local) {
 
   // messaggi
   let y = hy + 150;
-  ctx.font = '400 30px Inter';
+  ctx.font = '400 27px Inter';
   MSGS.forEach((m, i) => {
     const typing = t >= m.t - 1.1 && t < m.t;
     const k = ramp(t, m.t, m.t + 0.2);
     if (typing) { dots(sx + 30, y, t); return; }
     if (k <= 0) return;
     const tw = ctx.measureText(m.text).width;
-    const bw = tw + 44, bh = 64;
+    const bw = Math.min(tw + 100, sw - 50), bh = 64;
     ctx.save(); ctx.globalAlpha = k;
     ctx.translate(0, (1 - k) * 20);
     const last = i === 2;
     ctx.fillStyle = last ? mix('#2a2c38', '#5a0e18', ramp(t, 20.4, 21.2)) : '#2a2c38';
     roundRect(sx + 30, y, bw, bh, 28); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '400 30px Inter';
-    ctx.fillText(m.text, sx + 52, y + 43);
+    ctx.fillStyle = '#fff'; ctx.font = '400 27px Inter';
+    ctx.fillText(m.text, sx + 50, y + 42);
     ctx.font = '400 15px Inter'; ctx.fillStyle = '#6d7290';
-    ctx.fillText('03:1' + (2 + i), sx + 30 + bw + 10, y + bh - 6);
+    ctx.fillText('03:1' + (2 + i), sx + 30 + bw - 56, y + bh - 12); // stessi orari della barra in alto
     ctx.restore();
     y += bh + 26;
   });
@@ -226,6 +228,64 @@ function roomScene(t, local) {
   }
 }
 
+
+// ---------- scelte finali ----------
+const CHOICES = [
+  { k: 'A', text: 'Rispondi al messaggio' },
+  { k: 'B', text: 'Accendi la luce' },
+];
+function choiceScene(l) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  // occhi lontani che restano a guardare
+  const ea = ease(ramp(l, 0.2, 1.0)) * 0.55;
+  if (ea > 0) { ctx.save(); ctx.globalAlpha = ea; eyes(W / 2, 250, 14, 1, l + 30); ctx.restore(); }
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let k = ease(ramp(l, 0.3, 0.8));
+  ctx.globalAlpha = k; ctx.fillStyle = '#fff'; ctx.font = '800 70px Inter';
+  ctx.shadowColor = 'rgba(255,30,30,0.6)'; ctx.shadowBlur = 25;
+  ctx.fillText('Cosa fai?', W / 2, 440 + (1 - k) * 20);
+  ctx.shadowBlur = 0;
+
+  CHOICES.forEach((c, i) => {
+    const a = ease(ramp(l, 0.9 + i * 0.35, 1.4 + i * 0.35));
+    if (a <= 0) return;
+    const y = 540 + i * 170, x = 70, w = W - 140, h = 130;
+    const pulse = 0.5 + 0.5 * Math.sin(l * 3 + i * Math.PI);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate((1 - a) * (i ? 60 : -60), 0);
+    ctx.fillStyle = '#111218'; roundRect(x, y, w, h, 28); ctx.fill();
+    ctx.strokeStyle = `rgba(255,50,50,${0.35 + 0.4 * pulse})`; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#d4202f';
+    ctx.beginPath(); ctx.arc(x + 70, y + h / 2, 40, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 44px Inter'; ctx.textAlign = 'center';
+    ctx.fillText(c.k, x + 70, y + h / 2 + 16);
+    ctx.textAlign = 'left'; ctx.font = '600 36px Inter';
+    ctx.fillText(c.text, x + 135, y + h / 2 + 13);
+    ctx.restore();
+  });
+
+  k = ease(ramp(l, 2.0, 2.5));
+  ctx.globalAlpha = k; ctx.textAlign = 'center';
+  ctx.font = '400 34px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.fillText('Scrivi', W / 2 - 150, 960);
+  ctx.font = '800 34px Inter'; ctx.fillStyle = '#ff4040';
+  ctx.fillText('A', W / 2 - 82, 960);
+  ctx.font = '400 34px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.fillText('o', W / 2 - 50, 960);
+  ctx.font = '800 34px Inter'; ctx.fillStyle = '#ff4040';
+  ctx.fillText('B', W / 2 - 18, 960);
+  ctx.font = '400 34px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.fillText('nei commenti', W / 2 + 115, 960);
+  ctx.font = '400 26px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillText('La più votata decide la Parte 2', W / 2, 1010);
+  ctx.globalAlpha = 1; ctx.textAlign = 'left';
+
+  // entrata dal nero dopo il glitch
+  const fin = 1 - ramp(l, 0, 0.4);
+  if (fin > 0) { ctx.globalAlpha = fin; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+}
+
 // ---------- regia ----------
 function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -263,15 +323,15 @@ function render(t) {
 
   // stacco: breve passaggio dal nero tra le scene
   const fade = Math.min(ramp(local, 0, 0.25), ramp(s1 - t, 0, 0.2));
-  if (fade < 1 && !(name === 'clock' && local < 0.25)) {
+  if (fade < 1 && name !== 'choice' && !(name === 'clock' && local < 0.25)) {
     ctx.globalAlpha = 1 - fade; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
   }
 
   // glitch finale
   if (t > 29.3 && t < 30.0) glitch(ramp(t, 29.3, 29.9));
-  if (t >= 30.0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  if (name === 'choice') choiceScene(t - CHOICE_START);
 
-  subtitles(t, SUBS, name === 'phone' ? 200 : 220);
+  if (name !== 'choice') subtitles(t, SUBS, name === 'phone' ? 200 : 220);
   grain();
 }
 
