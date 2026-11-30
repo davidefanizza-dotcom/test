@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script src="lib.js"></script>
+<script src="mensaje_lib.js"></script>
+<script>
+// ===== "El mensaje" — Parte 2B: Encender la luz =====
+// Regola 3: alla luce non si vede, ma resta nel buio. Ogni sfarfallio lo mostra più vicino.
+// Turni: tu accendi (tua mossa) -> lui: "Gracias…" + sfarfallio + "Te toca." (sua mossa)
+const DURATION = 68.5;
+const CHOICE_START = 62.8;
+const SWITCH_T = 6.3;
+
+const SUBS = [
+  { t: 3.0,  end: 6.0,  text: 'Buscas el *interruptor. Te tiemblan los dedos.' },
+  { t: 6.0,  end: 8.0,  text: '*Clic.' },
+  { t: 8.0,  end: 11.5, text: 'La luz llena la habitación.' },
+  { t: 11.5, end: 15.0, text: 'El armario está abierto… y *vacío.' },
+  { t: 15.0, end: 18.0, text: 'Solo *tu *ropa.' },
+  { t: 18.0, end: 21.0, text: 'Respiras. Quizás lo has *soñado.' },
+  { t: 21.0, end: 24.0, text: 'El móvil vibra: *«Gracias.»' },
+  { t: 24.0, end: 28.0, text: '«Ahora sé *dónde *está *el *interruptor.»' },
+  { t: 28.0, end: 31.0, text: 'Encender la luz fue *tu *jugada.' },
+  { t: 31.0, end: 33.5, text: 'Esta es *la *suya.' },
+  { t: 33.5, end: 37.0, text: 'La bombilla *parpadea.' },
+  { t: 37.0, end: 41.5, text: 'Y en cada oscuridad… está *un *poco *más *cerca.' },
+  { t: 41.5, end: 45.0, text: 'En la luz, *no *hay *nadie.' },
+  { t: 45.0, end: 49.0, text: 'En la oscuridad, está a *dos *pasos de la cama.' },
+  { t: 49.0, end: 52.5, text: 'La luz vuelve. El móvil vibra otra vez:' },
+  { t: 52.5, end: 57.0, text: '«No puedes tener la luz encendida *para *siempre.»' },
+  { t: 57.0, end: 60.0, text: 'La bombilla *zumba. Pronto se *fundirá.' },
+  { t: 60.0, end: 62.0, text: '*«Te *toca.»' },
+];
+
+// sfarfallio deterministico (lo stesso schema è usato in sfx.py per il ronzio)
+const FLICK_A = 33.5, FLICK_B = 49.0;
+function frac(x) { return x - Math.floor(x); }
+function light(t) {
+  if (t < SWITCH_T) return 0;
+  if (t < SWITCH_T + 0.35) return (Math.floor((t - SWITCH_T) * 20) % 2) ? 0.4 : 1;   // accensione
+  if (t < FLICK_A || t >= FLICK_B) {
+    if (t > 57 && t < 60) return 0.82 + 0.18 * Math.sin(t * 50);                       // ronzio
+    return 1;
+  }
+  if (t >= 41.5 && t < 45.0) return 1;                     // "En la luz, no hay nadie."
+  const n = Math.floor(t * 7);
+  const r = frac(Math.sin(n * 12.9898) * 43758.5453);
+  const th = t < 41.5 ? 0.35 + 0.25 * (t - FLICK_A) / 8 : 0.88; // "En la oscuridad…": quasi sempre buio
+  return r > th ? 1 : 0;
+}
+window.light = light;
+
+const PHONE = {
+  msgs: MSGS_P1.concat([
+    { t: 21.6, text: 'Gracias.', ora: '03:15' },
+    { t: 24.6, text: 'Ahora sé dónde está el interruptor.', ora: '03:15' },
+    { t: 50.0, text: 'No puedes tener la luz encendida para siempre.', ora: '03:16', red: true },
+    { t: 60.4, text: 'Te toca.', ora: '03:16', red: true },
+  ]),
+  status: t => t < 50.0 ? '3:15' : '3:16',
+  input: () => ({ text: 'Ahora te toca a ti.', color: 'red', cursor: false }),
+};
+
+// ---------- scene ----------
+const phone = t => phoneScene(t, PHONE);
+
+function switchScene(t, l) {
+  const on = light(t);
+  // parete con interruttore
+  ctx.fillStyle = mix('#141a3d', '#5a4434', on); ctx.fillRect(-200, -200, W + 400, H + 400);
+  ctx.fillStyle = mix('#d8dae6', '#f3eadc', on);
+  roundRect(W / 2 - 70, 520, 140, 210, 18); ctx.fill();
+  ctx.fillStyle = mix('#b9bccb', '#e0d6c4', on);
+  const up = t >= SWITCH_T;
+  roundRect(W / 2 - 28, up ? 560 : 610, 56, 80, 12); ctx.fill();
+  // mano che si avvicina (tremante)
+  const k = ease(ramp(l, 0.2, 3.2));
+  const tremble = Math.sin(t * 38) * 3 * (1 - ramp(t, SWITCH_T, SWITCH_T + 0.5));
+  hand(lerp(-120, 260, k) + tremble, 640 + tremble * 0.5, 1.6, 0.35, mix('#9da2bb', '#d9c7b8', on));
+  if (on > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(W / 2, 0, 10, W / 2, 0, 1000);
+    g.addColorStop(0, `rgba(255,180,100,${0.35 * on})`); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.restore();
+  }
+}
+
+function roomLit(t, l, showFigure) {
+  const on = light(t);
+  litRoom(t, on);
+  // al buio si vede: in piedi a due passi dal letto
+  if (showFigure && on < 0.5) figure(610, 380, 1, t, 1);
+}
+
+function wardrobeLit(t, l, closer) {
+  const on = light(t);
+  // al buio compaiono gli occhi, ogni volta più grandi = più vicini
+  const near = closer ? ramp(t, FLICK_A, 41.5) : 0;
+  wardrobe(t, { open: 0.55, lit: on, clothes: true, eyes: on < 0.5 ? 1 : 0, eyesY: 560 - 20 * near, eyesGap: 16 + 14 * near });
+}
+
+function bulbClose(t) {
+  const on = light(t);
+  ctx.fillStyle = mix('#0a0c1c', '#3a2a1e', on); ctx.fillRect(-200, -200, W + 400, H + 400);
+  bulb(W / 2, 560, on, 3.2);
+}
+
+const SHOTS = [
+  [0, 3.0, l => titleCard(l, 'PARTE 2', 'B', 'Encender la luz'), null, { screen: true }],
+  [3.0, 8.0, switchScene, (t, l, len) => ({ zoom: 1 + 0.06 * (l / len) })],
+  [8.0, 11.5, (t, l) => roomLit(t, l, false), (t, l, len) => ({ zoom: 1.02 + 0.05 * (l / len) }), { vig: 0.55 }],
+  [11.5, 18.0, (t, l) => wardrobeLit(t, l, false), (t, l, len) => ({ zoom: 1 + 0.1 * ease(l / len), fx: lerp(W / 2, 410, l / len) }), { vig: 0.55 }],
+  [18.0, 21.0, (t, l) => roomLit(t, l, false), (t, l, len) => ({ zoom: lerp(1.2, 1.45, l / len), fx: 250, fy: 800 }), { vig: 0.55 }],
+  [21.0, 28.0, phone, (t, l, len) => ({ zoom: 1 + 0.04 * (l / len), fy: H / 2 + 40 }), { subY: 200 }],
+  [28.0, 33.5, (t, l) => roomLit(t, l, false), (t, l, len) => { const k = ease(ramp(l, 1.0, 5.5)); return { zoom: lerp(1.0, 1.8, k), fx: lerp(W / 2, 560, k), fy: lerp(H / 2, 200, k) }; }, { vig: 0.55 }],
+  [33.5, 41.5, (t, l) => wardrobeLit(t, l, true), (t, l, len) => ({ zoom: lerp(1.1, 1.5, l / len), fx: 410, fy: 600 }), { vig: 0.7 }],
+  [41.5, 49.0, (t, l) => roomLit(t, l, true), (t, l, len) => ({ zoom: 1 + 0.06 * (l / len), shake: 2 }), { vig: 0.7 }],
+  [49.0, 57.0, phone, (t, l, len) => ({ zoom: 1 + 0.04 * (l / len), fy: H / 2 + 40 }), { subY: 200 }],
+  [57.0, 60.0, bulbClose, (t, l, len) => ({ zoom: 1 + 0.08 * (l / len), shake: 1.5 }), { vig: 0.7 }],
+  [60.0, CHOICE_START, phone, () => ({ zoom: 1.05, fy: H / 2 + 40 }), { subY: 200, noOut: true }],
+  [CHOICE_START, DURATION, l => choiceScene(l, [{ k: 'A', text: 'Apagar tú la luz' }, { k: 'B', text: 'Salir de la habitación' }], 'La más votada decide la Parte 3'), null, { screen: true }],
+];
+SHOTS.forEach(s => { if (s[4] && s[4].screen) { const f = s[2]; s[2] = (t, l) => f(l); } });
+
+function render(t) {
+  direct(t, SHOTS, SUBS, t => { if (t > 62.0 && t < CHOICE_START) glitch(ramp(t, 62.0, 62.7)); });
+}
+window.render = render;
+window.DURATION = DURATION;
+render(0);
+</script>
+</body></html>

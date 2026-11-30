@@ -21,25 +21,43 @@ Prima di scrivere una nuova parte, controlla che non contraddica nulla di quello
 Valgono in tutte le parti e non vanno mai contraddette.
 
 1. **È una copia di te.** Per questo scrive dal tuo numero e conosce le tue abitudini.
-2. **Gioca a turni.** Ogni tua azione è una mossa (bloccare, guardare, rispondere, accendere la luce). Dopo ogni tua mossa ne fa una lui, che può essere uno o più messaggi nello stesso minuto. Poi aspetta.
+2. **Gioca a turni.** Ogni tua azione è una mossa (bloccare, guardare, rispondere, accendere la luce). Dopo ogni tua mossa ne fa una lui: messaggi e azioni. Il suo turno finisce **sempre** con un messaggio che ti passa la mossa ("Ahora te toca a ti.", "Te toca."). Poi aspetta.
 3. **Vive solo nel buio.** Alla luce non si vede, ma non sparisce: resta dove c'è ombra (dentro l'armadio, sotto il letto, dietro la porta).
 4. **Ti vuole al suo posto.** Ogni turno lo avvicina di un passo. Lo scopo finale è scambiarsi con te.
 5. **Non mente mai**, ma dice solo mezze verità. "Non guardare l'armadio" era un consiglio vero: guardandolo gli hai dato la mossa per farsi vedere.
 
-## Come prosegue (Parte 2)
+## Parte 2 (fatti fissi, versione spagnola)
 
-### Se vince A: rispondi
-- Scrivi "Chi sei?". Risposta: "Sono te. Quello che ieri sera hai chiuso nell'armadio."
-- Rispondere è una mossa, quindi ora tocca a lui: l'anta si apre del tutto.
-- Nuova scelta, per esempio: A) Chiudi l'anta, B) Scappi in corridoio.
+Entrambe le versioni iniziano alle **3:15**, dalla chat della Parte 1. Nel campo di testo c'è ancora "Ahora te toca a ti.", scritto da lui e non inviato.
 
-### Se vince B: accendi la luce
-- La luce si accende e l'armadio è **vuoto** (regola 3: alla luce non si vede).
-- Il telefono vibra: "Grazie. Adesso so dov'è l'interruttore." La lampadina inizia a sfarfallare.
-- Nuova scelta, per esempio: A) Spegni tu la luce, B) Esci dalla stanza.
+### 2A, "Responder al mensaje"
+- Cancelli il suo testo e scrivi **"¿Quién eres?"** (3:15). È la tua mossa.
+- Lui risponde: **"Soy tú."** e **"El que anoche encerraste en el armario."**
+- Ricordo: alle 23:40 hai chiuso l'armario come sempre, **senza guardare dentro**.
+- Sua mossa: l'anta si **spalanca**. Dal buio esce una **mano identica alla tua**, che afferra il bordo dell'anta.
+- Muovi le dita e le sue si muovono **nello stesso istante** (regola 1).
+- 3:16: **"Un paso más."** e **"Te toca."** (regole 4 e 2).
+- È a un passo dall'uscire, e non puoi bloccarlo.
+- **Scelte Parte 3:** A) Cerrar el armario, B) Tocar su mano.
+
+### 2B, "Encender la luz"
+- Accendi la lampadina al soffitto (interruttore a parete). È la tua mossa.
+- L'armario è aperto e, alla luce, **vuoto**: ci sono solo i tuoi vestiti (regola 3).
+- 3:15: **"Gracias."** e **"Ahora sé dónde está el interruptor."**
+- Sua mossa: la lampadina **sfarfalla**. Al buio si vedono gli occhi, ogni volta più vicini. Alla luce non c'è nessuno; al buio è **in piedi a due passi dal letto**.
+- La luce torna stabile. 3:16: **"No puedes tener la luz encendida para siempre."**
+- La lampadina ronza: presto si fulminerà.
+- **"Te toca."**
+- **Scelte Parte 3:** A) Apagar tú la luz, B) Salir de la habitación.
+
+## Idee per la Parte 3 (da rispettare con le regole)
+- **2A → A, chiudi l'armario:** la mano resta chiusa fuori, tagliata dall'anta? No: si ritira nel buio. Ma ora le tue dita non rispondono più del tutto a te (regola 4: un passo verso lo scambio).
+- **2A → B, tocchi la sua mano:** è calda come la tua. Per un istante vedi la stanza dall'interno dell'armario: lo scambio è iniziato.
+- **2B → A, spegni tu la luce:** decidi tu quando arriva il buio. Lui lo considera una mossa e ti fa "vincere" un turno: indizio su come fermarlo.
+- **2B → B, esci dalla stanza:** il corridoio è buio. Il telefono si illumina: "Te estaba esperando aquí."
 
 ## Cose da evitare
 
 - Non spiegare troppo presto da dove viene l'Altro: è il motore delle parti successive.
-- Non cambiare orari, numero o oggetti già mostrati (sveglia, telefono, armadio a due ante, finestra con la luna).
+- Non cambiare orari, numero o oggetti già mostrati (sveglia, telefono, armadio a due ante, finestra con la luna, lampadina al soffitto, interruttore a parete).
 - Ogni parte riprende **esattamente** dall'ultima immagine della precedente.

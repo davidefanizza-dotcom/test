@@ -16,7 +16,7 @@ const voice = process.argv[4];
   const duration = await page.evaluate(() => window.DURATION);
   const frames = Math.round(duration * FPS);
 
-  const silent = path.join(__dirname, 'video_muto.mp4');
+  const silent = path.join(__dirname, outName + '.muto.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS),
     '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', silent]);
 
@@ -42,5 +42,6 @@ const voice = process.argv[4];
   mix += ';' + ins.join('') + 'amix=inputs=' + ins.length + ':normalize=0:duration=first,alimiter=limit=0.95[a]';
   args.push('-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-shortest', out);
   execFileSync('ffmpeg', args);
+  require('fs').unlinkSync(silent);
   console.log('OK ->', out);
 })();

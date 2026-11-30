@@ -1,7 +1,10 @@
 """Effetti sonori sintetizzati col codice (nessun file esterno).
 
-Uso: python3 sfx.py uscita.wav
-Gli orari degli eventi coincidono con la regia di storia2_lunga.html / el_mensaje_es.html.
+Uso: python3 sfx.py uscita.wav [p1|p2a|p2b]
+Gli orari degli eventi coincidono con la regia delle pagine HTML della serie "El mensaje":
+  p1  = storia2_lunga.html / el_mensaje_es.html
+  p2a = el_mensaje_p2a.html
+  p2b = el_mensaje_p2b.html
 """
 import sys
 import wave
@@ -9,7 +12,9 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 69.0
+DURS = {'p1': 69.0, 'p2a': 68.0, 'p2b': 68.5}
+PART = sys.argv[2] if len(sys.argv) > 2 else 'p1'
+DUR = DURS[PART]
 rng = np.random.default_rng(7)
 out = np.zeros(int(SR * DUR) + SR)
 
@@ -156,29 +161,106 @@ def static(d):
     return norm(band(s, 300, 9000))
 
 
-# ---------- partitura ----------
-add(1.2, beep(), 0.25)                       # sveglia 3:11 -> 3:12
-add(6.8, buzz(), 0.5)                        # il telefono si illumina
-add(9.6, pop(), 0.3)                         # "¿Estás despierto?"
-add(13.2, sting(), 0.6)                      # è il tuo numero
-add(18.55, tap(), 0.5); add(18.8, pop(900), 0.2)   # blocchi il numero
-add(23.0, buzz(), 0.5)                       # si illumina di nuovo
-add(25.2, pop(), 0.3)                        # "No puedes bloquearme."
-add(27.8, pop(), 0.3)                        # "No mires el armario."
-add(30.8, creak(3.7), 0.35)                  # l'anta si apre
-add(34.9, whoosh(), 0.25)                    # entra il ricordo
-add(35.4, creak(1.15), 0.25)                 # ieri sera: la chiudi
-add(36.55, door_close(), 0.5)
-add(39.6, whoosh(), 0.2)                     # esce il ricordo
-add(41.0, buzz(0.6), 0.4); add(41.2, dark_ping(), 0.45)   # "Demasiado tarde."
-heartbeat(44.0, 56.0, 68, 96)                # battito che accelera
-add(45.25, sting(2.6), 0.75)                 # si aprono gli occhi
-breath(50.0, 56.2)                           # respiro dall'armadio
-for i in range(19):                          # "Ahora te toca a ti." (19 caratteri)
-    add(58.6 + i * 0.11, tap(), 0.25)
-add(61.0, riser(1.6), 0.35)
-add(62.6, static(0.7), 0.45)                 # glitch
-add(63.3, sting(3.0), 0.8)                   # schermata delle scelte
+# ---------- partiture ----------
+def p1():
+    add(1.2, beep(), 0.25)                       # sveglia 3:11 -> 3:12
+    add(6.8, buzz(), 0.5)                        # il telefono si illumina
+    add(9.6, pop(), 0.3)                         # "¿Estás despierto?"
+    add(13.2, sting(), 0.6)                      # è il tuo numero
+    add(18.55, tap(), 0.5); add(18.8, pop(900), 0.2)   # blocchi il numero
+    add(23.0, buzz(), 0.5)                       # si illumina di nuovo
+    add(25.2, pop(), 0.3)                        # "No puedes bloquearme."
+    add(27.8, pop(), 0.3)                        # "No mires el armario."
+    add(30.8, creak(3.7), 0.35)                  # l'anta si apre
+    add(34.9, whoosh(), 0.25)                    # entra il ricordo
+    add(35.4, creak(1.15), 0.25)                 # ieri sera: la chiudi
+    add(36.55, door_close(), 0.5)
+    add(39.6, whoosh(), 0.2)                     # esce il ricordo
+    add(41.0, buzz(0.6), 0.4); add(41.2, dark_ping(), 0.45)   # "Demasiado tarde."
+    heartbeat(44.0, 56.0, 68, 96)                # battito che accelera
+    add(45.25, sting(2.6), 0.75)                 # si aprono gli occhi
+    breath(50.0, 56.2)                           # respiro dall'armadio
+    for i in range(19):                          # "Ahora te toca a ti." (19 caratteri)
+        add(58.6 + i * 0.11, tap(), 0.25)
+    add(61.0, riser(1.6), 0.35)
+    add(62.6, static(0.7), 0.45)                 # glitch
+    add(63.3, sting(3.0), 0.8)                   # schermata delle scelte
+
+
+
+def hum(t0, t1, level):
+    """Ronzio della lampadina, modulato da level(t) array."""
+    t = np.arange(int((t1 - t0) * SR)) / SR + t0
+    s = (np.sin(2 * np.pi * 100 * t) + 0.5 * np.sin(2 * np.pi * 200 * t) + 0.25 * np.sign(np.sin(2 * np.pi * 300 * t))
+         + 0.15 * band(rng.standard_normal(len(t)), 2000, 6000))
+    add(t0, norm(s) * level(t), 0.08)
+
+
+def light(t):
+    """Stessa funzione light(t) di el_mensaje_p2b.html (vettorizzata)."""
+    t = np.asarray(t, dtype=float)
+    out_ = np.ones_like(t)
+    n = np.floor(t * 7)
+    r = np.sin(n * 12.9898) * 43758.5453
+    r = r - np.floor(r)
+    th = np.where(t < 41.5, 0.35 + 0.25 * (t - 33.5) / 8, 0.88)
+    fl = (r > th).astype(float)
+    inside = (t >= 33.5) & (t < 49.0) & ~((t >= 41.5) & (t < 45.0))
+    out_ = np.where(inside, fl, out_)
+    start = (t >= 6.3) & (t < 6.65)
+    out_ = np.where(start, np.where(np.floor((t - 6.3) * 20) % 2 == 1, 0.4, 1.0), out_)
+    buzzing = (t > 57) & (t < 60)
+    out_ = np.where(buzzing, 0.82 + 0.18 * np.sin(t * 50), out_)
+    return np.where(t < 6.3, 0.0, out_)
+
+
+def p2a():
+    add(0.2, sting(2.0), 0.35)                               # titolo
+    for i in range(19): add(6.8 + i * 0.055, tap(), 0.15)    # cancella "Ahora te toca a ti."
+    for i in range(12): add(8.6 + i * 0.12, tap(), 0.22)     # scrive "¿Quién eres?"
+    add(10.9, pop(700), 0.3)                                 # invio
+    add(13.3, pop(), 0.3)                                    # "Soy tú."
+    add(16.2, pop(), 0.3); add(16.6, sting(1.8), 0.4)        # "…encerraste en el armario."
+    add(19.9, whoosh(), 0.25)                                # ricordo
+    add(20.3, creak(1.2), 0.25); add(21.45, door_close(), 0.5)
+    add(24.8, whoosh(), 0.2)
+    heartbeat(25.0, 61.5, 60, 104)
+    add(30.3, creak(4.6), 0.45)                              # l'anta si spalanca
+    add(36.1, sting(2.6), 0.7)                               # la mano
+    add(49.2, buzz(0.6), 0.4); add(49.4, dark_ping(), 0.45)  # "Un paso más."
+    add(52.6, dark_ping(), 0.45)                             # "Te toca."
+    add(60.0, riser(1.6), 0.35)
+    add(61.6, static(0.7), 0.45)
+    add(62.3, sting(3.0), 0.8)                               # scelte
+
+
+def p2b():
+    add(0.2, sting(2.0), 0.35)                               # titolo
+    heartbeat(3.0, 6.3, 92, 100)
+    add(6.3, tap(), 0.8); add(6.3, door_close() * 0.3, 0.4)  # clic dell'interruttore
+    hum(6.3, 62.0, light)                                    # lampadina accesa / sfarfallio
+    hum(57.0, 60.0, lambda t: 2.5 * (0.6 + 0.4 * np.sin(t * 50)) * np.clip((t - 57) * 2, 0, 1))  # "zumba"
+    add(21.4, buzz(0.6), 0.4); add(21.6, pop(), 0.3)         # "Gracias."
+    add(24.6, pop(), 0.3)                                    # "Ahora sé dónde está el interruptor."
+    tt_ = np.arange(33.5, 49.0, 1 / 70)                      # clic a ogni cambio di luce
+    lv = light(tt_)
+    first_dark = None
+    for k in range(1, len(tt_)):
+        if lv[k] != lv[k - 1]:
+            add(tt_[k], tap(), 0.25)
+            if lv[k] == 0 and first_dark is None:
+                first_dark = tt_[k]
+    if first_dark: add(first_dark, sting(2.0), 0.55)         # primi occhi nel buio
+    heartbeat(33.5, 49.0, 80, 124)
+    add(45.0, sting(2.6), 0.75)                              # a due passi dal letto
+    add(49.8, buzz(0.6), 0.4); add(50.0, dark_ping(), 0.45)  # "No puedes tener la luz…"
+    add(60.4, dark_ping(), 0.45)                             # "Te toca."
+    add(60.5, riser(1.5), 0.35)
+    add(62.0, static(0.8), 0.45)
+    add(62.8, sting(3.0), 0.8)                               # scelte
+
+
+{'p1': p1, 'p2a': p2a, 'p2b': p2b}[PART]()
 
 mix = np.tanh(out[: int(SR * DUR)] * 0.9)
 pcm = (mix * 0.89 * 32767).astype(np.int16)
