@@ -1,6 +1,6 @@
 """Effetti sonori sintetizzati col codice (nessun file esterno).
 
-Uso: python3 sfx.py uscita.wav [p1|p2a|p2b]
+Uso: python3 sfx.py uscita.wav [p1|p2a|p2b|t3d] [mappa_warp.json]
 Gli orari degli eventi coincidono con la regia delle pagine HTML della serie "El mensaje":
   p1  = storia2_lunga.html / el_mensaje_es.html
   p2a = el_mensaje_p2a.html
@@ -15,6 +15,23 @@ SR = 44100
 DURS = {'p1': 69.0, 'p2a': 68.0, 'p2b': 68.5, 't3d': 10.5}
 PART = sys.argv[2] if len(sys.argv) > 2 else 'p1'
 DUR = DURS[PART]
+# mappa tempi opzionale (da voce.py): gli eventi seguono il video adattato alla voce
+WARP = None
+if len(sys.argv) > 3:
+    import json
+    WARP = json.load(open(sys.argv[3]))
+    DUR = WARP['duration']
+
+
+def W(t):
+    """tempo originale -> tempo nuovo"""
+    if not WARP:
+        return t
+    k = WARP['knots']
+    for (n0, o0), (n1, o1) in zip(k, k[1:]):
+        if o0 <= t <= o1:
+            return n0 + (t - o0) * (n1 - n0) / (o1 - o0 if o1 > o0 else 1)
+    return t + k[-1][0] - k[-1][1]
 rng = np.random.default_rng(7)
 out = np.zeros(int(SR * DUR) + SR)
 
@@ -24,7 +41,7 @@ def tt(d):
 
 
 def add(t0, sig, gain=1.0):
-    i = int(t0 * SR)
+    i = int(W(t0) * SR)
     out[i:i + len(sig)] += sig[: len(out) - i] * gain
 
 
