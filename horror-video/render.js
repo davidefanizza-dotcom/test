@@ -9,10 +9,11 @@ const outName = process.argv[3] || 'output.mp4';
 const voice = process.argv[4];
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); // WebGL per le scene 3D
   const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
   await page.goto('file://' + path.join(__dirname, sceneFile));
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => window.READY !== false);
   const duration = await page.evaluate(() => window.DURATION);
   const frames = Math.round(duration * FPS);
 

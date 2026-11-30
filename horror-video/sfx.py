@@ -12,7 +12,7 @@ import wave
 import numpy as np
 
 SR = 44100
-DURS = {'p1': 69.0, 'p2a': 68.0, 'p2b': 68.5}
+DURS = {'p1': 69.0, 'p2a': 68.0, 'p2b': 68.5, 't3d': 10.5}
 PART = sys.argv[2] if len(sys.argv) > 2 else 'p1'
 DUR = DURS[PART]
 rng = np.random.default_rng(7)
@@ -260,7 +260,16 @@ def p2b():
     add(62.8, sting(3.0), 0.8)                               # scelte
 
 
-{'p1': p1, 'p2a': p2a, 'p2b': p2b}[PART]()
+def t3d():
+    add(1.4, buzz(), 0.5)                                    # il telefono si illumina
+    add(3.3, pop(500), 0.15)                                 # apre gli occhi
+    heartbeat(6.0, 10.2, 70, 100)
+    add(6.3, whoosh(0.6), 0.15)                              # si siede
+    add(7.0, creak(1.6), 0.45)                               # l'anta si apre
+    add(8.9, sting(1.6), 0.75)                               # occhi rossi
+
+
+{'p1': p1, 'p2a': p2a, 'p2b': p2b, 't3d': t3d}[PART]()
 
 mix = np.tanh(out[: int(SR * DUR)] * 0.9)
 pcm = (mix * 0.89 * 32767).astype(np.int16)
