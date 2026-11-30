@@ -33,7 +33,7 @@ Entrambe le versioni iniziano alle **3:15**, dalla chat della Parte 1. Nel campo
 ### 2A, "Responder al mensaje"
 - Cancelli il suo testo e scrivi **"¿Quién eres?"** (3:15). È la tua mossa.
 - Lui risponde: **"Soy tú."** e **"El que anoche encerraste en el armario."**
-- Ricordo: alle 23:40 hai chiuso l'armario come sempre, **senza guardare dentro**.
+- Ricordo: alle 23:40 hai chiuso l'armadio come sempre, **senza guardare dentro**.
 - Sua mossa: l'anta si **spalanca**. Dal buio esce una **mano identica alla tua**, che afferra il bordo dell'anta.
 - Muovi le dita e le sue si muovono **nello stesso istante** (regola 1).
 - 3:16: **"Un paso más."** e **"Te toca."** (regole 4 e 2).
@@ -42,7 +42,7 @@ Entrambe le versioni iniziano alle **3:15**, dalla chat della Parte 1. Nel campo
 
 ### 2B, "Encender la luz"
 - Accendi la lampadina al soffitto (interruttore a parete). È la tua mossa.
-- L'armario è aperto e, alla luce, **vuoto**: ci sono solo i tuoi vestiti (regola 3).
+- L'armadio è aperto e, alla luce, **vuoto**: ci sono solo i tuoi vestiti (regola 3).
 - 3:15: **"Gracias."** e **"Ahora sé dónde está el interruptor."**
 - Sua mossa: la lampadina **sfarfalla**. Al buio si vedono gli occhi, ogni volta più vicini. Alla luce non c'è nessuno; al buio è **in piedi a due passi dal letto**.
 - La luce torna stabile. 3:16: **"No puedes tener la luz encendida para siempre."**
@@ -51,8 +51,8 @@ Entrambe le versioni iniziano alle **3:15**, dalla chat della Parte 1. Nel campo
 - **Scelte Parte 3:** A) Apagar tú la luz, B) Salir de la habitación.
 
 ## Idee per la Parte 3 (da rispettare con le regole)
-- **2A → A, chiudi l'armario:** la mano resta chiusa fuori, tagliata dall'anta? No: si ritira nel buio. Ma ora le tue dita non rispondono più del tutto a te (regola 4: un passo verso lo scambio).
-- **2A → B, tocchi la sua mano:** è calda come la tua. Per un istante vedi la stanza dall'interno dell'armario: lo scambio è iniziato.
+- **2A → A, chiudi l'armadio:** la mano si ritira nel buio prima che l'anta si chiuda. Ma ora le tue dita non rispondono più del tutto a te (regola 4: un passo verso lo scambio).
+- **2A → B, tocchi la sua mano:** è calda come la tua. Per un istante vedi la stanza dall'interno dell'armadio: lo scambio è iniziato.
 - **2B → A, spegni tu la luce:** decidi tu quando arriva il buio. Lui lo considera una mossa e ti fa "vincere" un turno: indizio su come fermarlo.
 - **2B → B, esci dalla stanza:** il corridoio è buio. Il telefono si illumina: "Te estaba esperando aquí."
 
