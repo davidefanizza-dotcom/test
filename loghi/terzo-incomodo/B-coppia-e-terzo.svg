@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6F8C"/><stop offset="1" stop-color="#FF9A5C"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".3"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter>
+<clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+
+</defs>
+<rect width="1024" height="1024" fill="#000"/>
+<g filter="url(#shadow)"><rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/></g>
+<g clip-path="url(#sq)">
+<g filter="url(#soft)">
+ <ellipse cx="575" cy="470" rx="140" ry="132" fill="#FFF1E4"/>
+ <ellipse cx="365" cy="470" rx="140" ry="132" fill="#FFF6EC"/>
+</g>
+<path d="M299 473 Q325 443 351 473" fill="none" stroke="#2A1420" stroke-width="16" stroke-linecap="round"/><path d="M374 473 Q400 443 426 473" fill="none" stroke="#2A1420" stroke-width="16" stroke-linecap="round"/><path d="M514 473 Q540 443 566 473" fill="none" stroke="#2A1420" stroke-width="16" stroke-linecap="round"/><path d="M589 473 Q615 443 641 473" fill="none" stroke="#2A1420" stroke-width="16" stroke-linecap="round"/>
+<circle cx="840" cy="845" r="215" fill="#2A1420" filter="url(#shadow)"/>
+<path d="M694 772 A34 24 0 0 0 762 772 Z" fill="#fff"/><path d="M792 772 A34 24 0 0 0 860 772 Z" fill="#fff"/></g>
+<rect x="102" y="102" width="820" height="820" rx="183" fill="none" stroke="url(#rim)" stroke-width="4"/>
+</svg>
