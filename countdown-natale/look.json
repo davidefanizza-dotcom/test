@@ -1,0 +1,7 @@
+{"level": 4, "use": "personal", "core": "days left to Christmas (25 Dec), the date, live countdown on the last day", "asked": "", "theme": true, "build": "holidays", "things": ["advent calendar", "gift tag", "ornament ball", "tree", "candle", "snowflake"],
+"ideas": [
+ {"name": "Advent calendar", "body": "grid of 25 day tiles, past ones filled red, today ringed, on deep green", "holds": "big number = days left, Dots = December days passed", "detail": "no tree, no snow scene", "own": true, "ground": "#0F3D2E, #C8102E, #F4E9D8, #FFD166; dark #0B2A20", "type": "rounded", "rows": "none", "fit": 5, "calm": false},
+ {"name": "Gift tag", "body": "red tag shape with a hole, number written on it", "holds": "tag holds the days left", "detail": "no ribbon texture", "own": true, "ground": "#F7F3EC, #C8102E, #1E5631; dark #1A1512", "type": "rounded", "rows": "none", "fit": 4, "calm": false},
+ {"name": "Ornament fill", "body": "a round ornament that fills gold as the day nears", "holds": "fill level = share of December passed", "detail": "no shine", "own": true, "ground": "#7A0E1F, #FFD166, #FFFFFF; dark #4A0812", "type": "rounded", "rows": "none", "fit": 3, "calm": false},
+ {"name": "Plain card", "body": "white card, ink number, one red accent bar", "holds": "number and a thin progress bar", "detail": "no theme objects", "own": false, "ground": "#FFFFFF, #1C1C1E, #C8102E; dark #1C1C1E", "type": "default", "rows": "none", "fit": 4, "calm": true}
+]}
