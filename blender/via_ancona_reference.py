@@ -170,5 +170,6 @@ sh = sc.display.shading
 sh.light, sh.color_type = 'STUDIO', 'MATERIAL'
 sh.background_type = 'WORLD'
 sh.show_shadows, sh.show_cavity = True, True
+sh.show_specular_highlight = False
 sc.render.filepath = '//reference/frame_'
 print('Reference Via Ancona pronta.')
